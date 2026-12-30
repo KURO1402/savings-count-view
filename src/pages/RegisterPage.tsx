@@ -1,24 +1,24 @@
 
-import { useState } from 'react'
-import { useNavigate } from 'react-router'
-import { post } from '../api/client'
-import FormCard from '../components/FormCard'
+import { useState } from "react"
+import { useNavigate } from "react-router"
+import { post } from "../api/client"
+import FormCard from "../components/FormCard"
 
 const RegisterPage = () => {
-    const [mensaje, setMensaje] = useState('')
+    const [mensaje, setMensaje] = useState("")
     const [cargando, setCargando] = useState(false)
     const navigate = useNavigate()
 
     const registrar = async (valores: Record<string, string>) => {
-        setMensaje('')
+        setMensaje("")
 
         if (valores.clave !== valores.confirmar) {
-            setMensaje('Las contraseñas no coinciden')
+            setMensaje("Las contraseñas no coinciden")
             return
         }
 
         setCargando(true)
-        const res = await post('/usuarios', {
+        const res = await post("/usuarios", {
             nombre: valores.nombre,
             apellido: valores.apellido,
             nombreUsuario: valores.nombreUsuario,
@@ -31,7 +31,7 @@ const RegisterPage = () => {
             return
         }
 
-        navigate('/login')
+        navigate("/login")
     }
     return (
         <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-8">
@@ -49,11 +49,11 @@ const RegisterPage = () => {
 
                 <FormCard
                     campos={[
-                        { nombre: 'nombre', etiqueta: 'Nombre', type: 'text', placeholder: 'Luis' },
-                        { nombre: 'apellido', etiqueta: 'Apellido', type: 'text', placeholder: 'Hernandez' },
-                        { nombre: 'nombreUsuario', etiqueta: 'Nombre de usuario', type: 'text', placeholder: 'Luisito' },
-                        { nombre: 'clave', etiqueta: 'Contraseña', type: 'password', placeholder: 'Ingresa tu contraseña' },
-                        { nombre: 'confirmar', etiqueta: 'Repita su contraseña', type: 'password', placeholder: 'Confirma tu contraseña' },
+                        { nombre: "nombre", etiqueta: "Nombre", type: "text", placeholder: "Luis" },
+                        { nombre: "apellido", etiqueta: "Apellido", type: "text", placeholder: "Hernandez" },
+                        { nombre: "nombreUsuario", etiqueta: "Nombre de usuario", type: "text", placeholder: "Luisito" },
+                        { nombre: "clave", etiqueta: "Contraseña", type: "password", placeholder: "Ingresa tu contraseña" },
+                        { nombre: "confirmar", etiqueta: "Repita su contraseña", type: "password", placeholder: "Confirma tu contraseña" },
                     ]}
                     textoBoton="Registrarse"
                     mensaje={mensaje}
